@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "roblox-master-studio-official": {
+      "command": "REPLACE_WITH_COMMAND_FROM_STUDIO_ASSISTANT_MCP_PANEL",
+      "args": [
+        "REPLACE_WITH_ARGS_FROM_STUDIO_ASSISTANT_MCP_PANEL"
+      ]
+    }
+  }
+}

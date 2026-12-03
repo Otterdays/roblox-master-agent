@@ -1,0 +1,15 @@
+# Generated build/analysis artifacts
+sourcemap.json
+globalTypes.d.luau
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.lock
+
+# Package manager folders (uncomment if you prefer not to commit packages)
+Packages/
+ServerPackages/
+roblox_packages/
+lune_packages/
+.pesde/

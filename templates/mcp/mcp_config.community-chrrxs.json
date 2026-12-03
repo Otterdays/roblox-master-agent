@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "roblox-master-chrrxs": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/robloxstudio-mcp/dist/index.js"
+      ],
+      "env": {
+        "ROBLOX_MCP_PORT": "3002"
+      }
+    }
+  }
+}
