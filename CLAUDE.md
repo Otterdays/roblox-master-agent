@@ -2,7 +2,8 @@
 
 Read and follow the core Roblox engineering rules in `.agents/plugins/roblox-master/rules/AGENTS.md` and consult `AGENTS.md` for workspace orientation.
 
-Load the relevant specialized playbook from `.agents/plugins/roblox-master/skills/<skill-name>/SKILL.md` whenever working on:
+Load the umbrella router or specialized playbook from `.agents/plugins/roblox-master/skills/<skill-name>/SKILL.md` whenever working on:
+- `roblox-master` — Core rules summary & skill router for any Roblox/Luau task
 - `roblox-architect` — Game design, PRDs, Rojo folder layouts, ECS vs services
 - `luau-strict-craft` — Strict `--!strict` Luau coding, modern APIs, cleanup, performance
 - `roblox-security-networking` — Server authority, Blink/Zap remotes, anti-exploit audits

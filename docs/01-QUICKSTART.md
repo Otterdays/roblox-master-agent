@@ -2,26 +2,39 @@
 
 Choose how you want to run the Roblox Master Agent.
 
-## 1. Activate in Antigravity
+## 1. Clone the Kit
 
-### Global Install (Best if you build multiple Roblox projects)
 ```bash
-cd ~/Desktop/roblox-master-agent
+git clone https://github.com/Otterdays/roblox-master-agent.git
+cd roblox-master-agent
+```
+
+## 2. Activate in Your Coding Agent
+
+### Antigravity — Global Plugin Install (Recommended for Antigravity)
+```bash
 ./scripts/install-antigravity-plugin.sh
 ```
 This copies `.agents/plugins/roblox-master` into `~/.gemini/config/plugins/roblox-master`. Antigravity auto-discovers it on the next turn (and you can enable/disable it anytime from **Customizations → Plugins**).
 
-> **Tip:** To update the global plugin later after tweaking rules or skills in this Desktop folder, just re-run `./scripts/install-antigravity-plugin.sh`.
+> **Tip:** To update the global plugin later after pulling or editing rules/skills, just re-run `./scripts/install-antigravity-plugin.sh`.
 
-### Per-Project Install (Best for keeping rules scoped to one game)
+### Claude Code, Codex, Cursor, T3 Code & Other `SKILL.md` Agents
+```bash
+# Installs all 9 skills into ~/.agents/skills and symlinks into Claude Code & Codex
+./scripts/install-skills.sh --all
+```
+Or install only to `~/.agents/skills`:
+```bash
+./scripts/install-skills.sh
+```
+
+### Per-Project Scaffold (Best for keeping rules scoped to one game)
 ```bash
 ./scripts/new-roblox-game.sh ~/Projects/my-first-game
 ```
-That copies `templates/starter-game/` **and** `.agents/plugins/roblox-master/` into your new game directory. Open `~/Projects/my-first-game` as your active workspace in Antigravity.
+That copies `templates/starter-game/`, `.agents/plugins/roblox-master/`, and `CLAUDE.md` into your new game directory, updates `default.project.json`, and initializes a fresh git repo. Open `~/Projects/my-first-game` in Antigravity, Cursor, Claude Code, or Codex — `CLAUDE.md` and `AGENTS.md` point directly to the rules and all 9 skill playbooks.
 
-## 2. Activate in Cursor or Claude Code (Portable)
-- **Cursor**: Open any project scaffolded with `new-roblox-game.sh`. Cursor picks up `AGENTS.md` and `.agents/plugins/roblox-master/skills/*/SKILL.md`.
-- **Claude Code**: `CLAUDE.md` points Claude directly to the rules and all 7 skill playbooks.
 - **Optional Community Skill Packs**: Run `./scripts/sync-community-skills.sh` to clone/inspect popular community packs (`EL4CTEO/roblox-skills`, `AshExplained/roblox-skills`, `MSayib/roblox-dev-skill`) into a local `community-skills/` folder for extra reference.
 
 ## 3. Install the Local Toolchain (Strongly Recommended)

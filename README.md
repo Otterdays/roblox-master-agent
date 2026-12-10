@@ -1,129 +1,149 @@
-# Roblox Master Agent Kit
+<p align="center">
+  <img src=".agents/plugins/roblox-master/assets/logo.svg" alt="Roblox Master Logo" width="84" />
+</p>
 
-A reusable AI coding-agent kit and native **Antigravity** plugin (`Roblox Master`, v1.1.0) that turns AI assistants into a senior Roblox Studio game engineering partner. It bundles always-on `--!strict` Luau engineering guardrails, 8 specialized progressive-disclosure skills, a `VIBE PASS` creative-direction workflow, Roblox Studio MCP configurations, and a ready-to-run Rojo + Rokit + Lune starter game template.
+<h1 align="center">Roblox Master Agent Kit</h1>
 
-## What It Provides
+<p align="center">
+  <strong>Turn your AI coding agent into a principal Roblox Studio game engineer &amp; creative director.</strong>
+</p>
 
-- **Always-On Engineering Rules** (`.agents/plugins/roblox-master/rules/AGENTS.md`)
-  - Enforces `--!strict` Luau, `game:GetService(...)`, and modern engine APIs (forbids deprecated `wait`, `spawn`, `BodyVelocity`, `Ray.new`, `Region3`, legacy `Chat`, and two-arg `Instance.new`).
-  - Mandates zero-trust server authority, explicit connection/instance cleanup, vertical-slice architecture, and verification-first checks.
-- **8 Specialized Skills** (`.agents/plugins/roblox-master/skills/`, sorted alphabetically)
-  - `luau-strict-craft` — `--!strict` Luau patterns, `task` library, buffers, cleanup (`Trove`/`Janitor`), and frame-budget optimization.
-  - `roblox-architect` — Vertical-slice PRDs, 30-second core loops, Rojo DataModel layouts, and OOP vs. ECS (`jecs`) decisions.
-  - `roblox-persistence-economy` — `ProfileStore` session-locking, schema migrations, atomic currency/inventory mutations, and idempotent `ProcessReceipt`.
-  - `roblox-security-networking` — Exploit-resistant client-server boundaries, `Blink`/`Zap` typed remote schemas, rate limiting, and security audits.
-  - `roblox-studio-mcp` — Operating official or community Roblox Studio MCP servers for DataModel inspection, playtests, Output logs, and viewport checks.
-  - `roblox-toolchain-testing` — Managing `Rokit`, `Rojo`, `pesde`, `luau-lsp`, `Selene`, `StyLua`, `Lune` unit tests, and Open Cloud CI.
-  - `roblox-ui-juice` — Code-first reactive UI (`Vide` / `Fusion`), cross-device scaling (mobile/console/PC), and game feel (springs, VFX, SFX, camera).
-  - `roblox-vibe-pass` — Triggered via **`VIBE PASS`** (or **`VIBE PASS APPLY`**) for a 6-pillar Creative Director audit across gameplay feel, theme cohesion, lighting, asset quality, VFX/SFX, and UI-to-world harmony.
-- **Starter Game Template** (`templates/starter-game/`)
-  - Pre-configured Rojo project (`default.project.json`), Rokit toolchain manifest (`rokit.toml`), `Selene` + `StyLua` configs, `src/client` / `src/server` / `src/shared` layout, and automated check/test scripts (`scripts/check.sh`, `scripts/test.luau`).
-- **Roblox Studio MCP Templates** (`templates/mcp/`)
-  - Ready-to-adapt MCP JSON configs for Roblox Studio's official MCP and community servers (`boshyxd`, `chrrxs`).
-- **Portable Agent Entrypoints** (`AGENTS.md`, `CLAUDE.md`)
-  - Works natively in Antigravity and is portable to Cursor, Claude Code, and other `AGENTS.md`/`SKILL.md`-compatible agents.
+<p align="center">
+  <a href=".agents/plugins/roblox-master/skills"><img src="https://img.shields.io/badge/Agent_Skills-9_Playbooks-blueviolet" alt="9 Agent Skills" /></a>
+  <a href=".agents/plugins/roblox-master/plugin.json"><img src="https://img.shields.io/badge/Antigravity_Plugin-v1.1.0-0ea5e9" alt="Antigravity Plugin v1.1.0" /></a>
+  <a href="templates/starter-game/rokit.toml"><img src="https://img.shields.io/badge/Luau---!strict-f59e0b" alt="Luau strict" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License" /></a>
+</p>
 
 ---
 
-## Installation & Usage
+AI agents building Roblox games usually fall into the same four traps: hallucinating deprecated 2018 APIs (`wait()`, `BodyVelocity`, `Ray.new`), trusting client `RemoteEvent` payloads, leaking `RBXScriptConnection`s, and stopping at flat greybox prototypes.
 
-### 1. Choose Your Setup Path
+**Roblox Master Agent Kit** fixes that with always-on `--!strict` Luau guardrails, **9 modular progressive-disclosure skills** (`SKILL.md`), a **`VIBE PASS`** 6-pillar Creative Director workflow, Roblox Studio MCP templates, and a ready-to-run **Rojo + Rokit + Lune** starter game with a 5-step static verification loop.
 
-- **Option A — Global Antigravity Plugin Install (Recommended)**
-  - Installs the `roblox-master` plugin into `~/.gemini/config/plugins/roblox-master` so rules, skills, and `VIBE PASS` are available in every Antigravity workspace:
-    ```bash
-    ./scripts/install-antigravity-plugin.sh
-    ```
-  - Re-run the script anytime to update the global plugin after editing rules or skills.
-  - Manage or toggle it under **Customizations → Plugins → Roblox Master** in Antigravity.
-
-- **Option B — Scaffold a New Roblox Game Project**
-  - Creates a standalone game repository pre-wired with `templates/starter-game/`, `.agents/plugins/roblox-master/`, `CLAUDE.md`, and an initialized git repo:
-    ```bash
-    ./scripts/new-roblox-game.sh ~/Projects/my-awesome-game
-    cd ~/Projects/my-awesome-game
-    rokit install
-    ./scripts/check.sh
-    ```
-  - Open the new project folder in Antigravity (or Cursor / Claude Code) and start building.
-
-- **Option C — Open This Repository Directly**
-  - Opening `roblox-master-agent` as your workspace automatically activates `.agents/plugins/roblox-master/` with no global installation required.
-  - Cursor and Claude Code pick up `AGENTS.md` and `CLAUDE.md` automatically.
-
-### 2. Optional Integrations
-
-- **Connect Roblox Studio via MCP**
-  - Copy or adapt one of the configs in `templates/mcp/` into `~/.gemini/config/mcp_config.json` following [docs/03-MCP-SETUP.md](./docs/03-MCP-SETUP.md).
-- **Sync Community Reference Skills**
-  - Clone or update external community Roblox skill packs into `community-skills/` (gitignored):
-    ```bash
-    ./scripts/sync-community-skills.sh
-    ```
-- **Run a Creative Director Polish Pass**
-  - Type `VIBE PASS` in chat for a 6-pillar review, or `VIBE PASS APPLY` to implement the highest-impact upgrades directly.
+Works natively as an **Antigravity plugin** and portably across **Claude Code, Codex, Cursor, T3 Code**, and any `AGENTS.md` / `SKILL.md`-compatible agent.
 
 ---
 
-## Technical Details
+## Quickstart
 
-### Repository Structure
+```bash
+git clone https://github.com/Otterdays/roblox-master-agent.git
+cd roblox-master-agent
+```
+
+Choose your setup:
+
+| Setup | Command | Best for |
+|---|---|---|
+| **Antigravity Plugin (Global)** | `./scripts/install-antigravity-plugin.sh` | Native plugin under `~/.gemini/config/plugins/roblox-master` (always-on rules + skills) |
+| **Claude Code / Codex / `~/.agents`** | `./scripts/install-skills.sh --all` | Installs all 9 `SKILL.md` playbooks to `~/.agents/skills` and symlinks into Claude & Codex |
+| **Scaffold a New Roblox Game** | `./scripts/new-roblox-game.sh ~/Projects/my-game` | Spins up a git-initialized Rojo + Rokit + Lune project with the plugin & `CLAUDE.md` pre-wired |
+| **Workspace-Only** | Open this repo directly | Instant activation in Antigravity, Cursor, or Claude Code with zero global install |
+
+After scaffolding a new game, install the pinned CLI toolchain and run the verification pipeline:
+
+```bash
+cd ~/Projects/my-game
+rokit install
+./scripts/check.sh
+```
+
+---
+
+## The 9 Agent Skills
+
+Every skill lives in [`.agents/plugins/roblox-master/skills/`](.agents/plugins/roblox-master/skills/) and loads on demand so your context stays lean:
+
+| Skill | Focus |
+|---|---|
+| [`roblox-master`](.agents/plugins/roblox-master/skills/roblox-master/SKILL.md) | Umbrella router & non-negotiable engineering rules + `VIBE PASS` trigger |
+| [`roblox-architect`](.agents/plugins/roblox-master/skills/roblox-architect/SKILL.md) | Vertical-slice PRDs, 30-second core loops, Rojo DataModel layouts, services vs. ECS (`jecs`) |
+| [`luau-strict-craft`](.agents/plugins/roblox-master/skills/luau-strict-craft/SKILL.md) | `--!strict` Luau patterns, `task` library, buffers, `Trove`/`Janitor` cleanup, frame-budget hygiene |
+| [`roblox-security-networking`](.agents/plugins/roblox-master/skills/roblox-security-networking/SKILL.md) | Zero-trust server authority, `Blink`/`Zap` typed remote schemas, rate limiting, anti-exploit audits |
+| [`roblox-persistence-economy`](.agents/plugins/roblox-master/skills/roblox-persistence-economy/SKILL.md) | `ProfileStore` session-locking, schema migrations, atomic shops, idempotent `ProcessReceipt` |
+| [`roblox-ui-juice`](.agents/plugins/roblox-master/skills/roblox-ui-juice/SKILL.md) | Code-first reactive UI (`Vide` / `Fusion`), mobile/console scaling, springs, VFX/SFX, camera feel |
+| [`roblox-vibe-pass`](.agents/plugins/roblox-master/skills/roblox-vibe-pass/SKILL.md) | **`VIBE PASS`** / **`VIBE PASS APPLY`** — 6-pillar Creative Director & game-feel polish sweep |
+| [`roblox-studio-mcp`](.agents/plugins/roblox-master/skills/roblox-studio-mcp/SKILL.md) | Operating official or community Roblox Studio MCP servers for DataModel inspection, playtests & screenshots |
+| [`roblox-toolchain-testing`](.agents/plugins/roblox-master/skills/roblox-toolchain-testing/SKILL.md) | `Rokit`, `Rojo`, `pesde`, `luau-lsp`, `Selene`, `StyLua`, headless `Lune` unit tests, and Open Cloud CI |
+
+---
+
+## Always-On Engineering Guardrails
+
+Defined in [`.agents/plugins/roblox-master/rules/AGENTS.md`](.agents/plugins/roblox-master/rules/AGENTS.md):
+
+| Enforced | Forbidden |
+|---|---|
+| `--!strict` Luau & `game:GetService(...)` | `wait()`, `spawn()`, `delay()`, legacy `Chat` |
+| `LinearVelocity`, `AlignPosition`, `workspace:Raycast`, `OverlapParams` | `BodyVelocity`, `Ray.new`, `Region3`, 2-arg `Instance.new("Part", parent)` |
+| Server-authoritative intent validation (`typeof`, NaN/Inf, range, distance, cooldown) | Client-dictated damage, currency, ownership, or teleports |
+| Explicit cleanup (`PlayerRemoving`, `CharacterRemoving`, `Trove`/`Janitor`) | Untracked `RBXScriptConnection`s or unbounded `Heartbeat` churn |
+| Proven libraries (`ProfileStore`, `Blink`/`Zap`, `Vide`/`Fusion`, `Jecs`) | Hand-rolled DataStore locks or fragile raw remotes |
+
+---
+
+## `VIBE PASS` — Creative Director Mode
+
+Drop **`VIBE PASS`** into any prompt to trigger [`roblox-vibe-pass`](.agents/plugins/roblox-master/skills/roblox-vibe-pass/SKILL.md) for a structured 6-pillar polish sweep:
+
+1. **Gameplay Loop Feel** — pacing, responsiveness, moment-to-moment feedback
+2. **Theme Cohesion** — unified aesthetic and world identity
+3. **Visuals, Lighting & Atmosphere** — `Atmosphere`, `Bloom`, `ColorCorrection`, contrast
+4. **Asset Quality** — silhouettes, proportions, material variety
+5. **Gameplay VFX & SFX Juice** — hit stops, particles, pitch-varied audio, camera shake
+6. **UI-to-World Harmony** — HUD typography, motion, and cross-device ergonomics
+
+Use **`VIBE PASS`** for an audit + prioritized action plan, or **`VIBE PASS APPLY`** to implement the highest-impact upgrades directly.
+
+---
+
+## Starter Game & Verification Pipeline
+
+[`templates/starter-game/`](templates/starter-game/) pins the modern Luau toolchain via [`rokit.toml`](templates/starter-game/rokit.toml) (`rojo@7.7.1`, `selene@0.32.0`, `stylua@2.6.0`, `lune@0.11.1`, `luau-lsp@1.68.1`, `wally@0.3.2`) — all native on Linux, macOS, and Windows.
+
+Running [`./scripts/check.sh`](templates/starter-game/scripts/check.sh) executes the full offline verification loop before you even touch Studio:
+
+```text
+1. rojo sourcemap default.project.json --output sourcemap.json
+2. stylua --check src scripts
+3. selene src
+4. luau-lsp analyze          # with --sourcemap & globalTypes.d.luau when present
+5. lune run scripts/test     # headless Luau unit tests
+```
+
+---
+
+## Repository Map & Docs
 
 ```text
 roblox-master-agent/
-├── .agents/plugins/roblox-master/     # Native Antigravity plugin bundle (v1.1.0)
-│   ├── assets/logo.svg                # Plugin icon
-│   ├── plugin.json                    # Plugin manifest & suggested prompts
-│   ├── README.md                      # Plugin-specific summary
-│   ├── rules/AGENTS.md                # Always-on Roblox/Luau engineering rules
-│   └── skills/                        # 8 progressive-disclosure skill playbooks
-│       ├── luau-strict-craft/
-│       ├── roblox-architect/
-│       ├── roblox-persistence-economy/
-│       ├── roblox-security-networking/
-│       ├── roblox-studio-mcp/
-│       ├── roblox-toolchain-testing/
-│       ├── roblox-ui-juice/
-│       └── roblox-vibe-pass/
-├── docs/                              # Setup, toolchain, MCP & prompt guides
-│   ├── 01-QUICKSTART.md
-│   ├── 02-TOOLCHAIN-AND-LINUX.md
-│   ├── 03-MCP-SETUP.md
-│   ├── 04-RECOMMENDED-REPOS.md
-│   └── 05-PROMPT-PLAYBOOK.md
-├── scripts/                           # Kit automation scripts
-│   ├── install-antigravity-plugin.sh  # Installs/updates global Antigravity plugin
-│   ├── new-roblox-game.sh             # Scaffolds a new Roblox game workspace
-│   └── sync-community-skills.sh       # Clones/pulls reference community skill repos
+├── .agents/plugins/roblox-master/    # Native Antigravity plugin & all 9 SKILL.md playbooks
+│   ├── assets/logo.svg
+│   ├── plugin.json
+│   ├── rules/AGENTS.md               # Always-on Roblox/Luau engineering guardrails
+│   └── skills/                       # 9 progressive-disclosure skills (roblox-master + 8 playbooks)
+├── docs/                             # Step-by-step setup, toolchain, MCP & prompt guides
+├── scripts/
+│   ├── install-antigravity-plugin.sh # Global Antigravity plugin installer
+│   ├── install-skills.sh             # Cross-agent skill installer (~/.agents, Claude, Codex)
+│   ├── new-roblox-game.sh            # Scaffolds a new Rojo + Rokit + Lune game repo
+│   └── sync-community-skills.sh      # Clones/updates reference community Roblox skill packs
 ├── templates/
-│   ├── mcp/                           # Official & community Studio MCP configs
-│   └── starter-game/                  # Rojo + Rokit + Lune starter game template
-├── AGENTS.md                          # Workspace entrypoint guide
-├── CLAUDE.md                          # Claude Code / portable agent entrypoint
-└── README.md                          # Project documentation
+│   ├── mcp/                          # Official & community Roblox Studio MCP JSON configs
+│   └── starter-game/                 # Pre-wired Rojo + Rokit + Selene + StyLua + Lune starter
+├── AGENTS.md                         # Workspace orientation for coding agents
+├── CLAUDE.md                         # Portable Claude Code / agent entrypoint
+└── LICENSE                           # MIT
 ```
 
-### Pinned Starter-Game Toolchain (`templates/starter-game/rokit.toml`)
+### Guides
+- [01 — Quickstart (5-Minute Setup)](./docs/01-QUICKSTART.md)
+- [02 — Modern Roblox Toolchain & Linux (Vinegar) Setup](./docs/02-TOOLCHAIN-AND-LINUX.md)
+- [03 — Connecting Roblox Studio MCP Servers](./docs/03-MCP-SETUP.md)
+- [04 — Curated Roblox Ecosystem Repos](./docs/04-RECOMMENDED-REPOS.md)
+- [05 — Copy-Paste Prompt Playbook](./docs/05-PROMPT-PLAYBOOK.md)
 
-- **Rojo** (`rojo-rbx/rojo@7.7.1`) — Filesystem-to-Roblox Studio syncing & sourcemap generation
-- **Selene** (`Kampfkarren/selene@0.32.0`) — Luau static linter
-- **StyLua** (`JohnnyMorganz/stylua@2.6.0`) — Luau code formatter
-- **Lune** (`lune-org/lune@0.11.1`) — Headless Luau runtime for unit tests
-- **luau-lsp** (`JohnnyMorganz/luau-lsp@1.68.1`) — Strict Luau type checking & analysis
-- **Wally** (`UpliftGames/wally@0.3.2`) — Roblox package manager
+## License
 
-### Verification Pipeline (`templates/starter-game/scripts/check.sh`)
-
-1. `rojo sourcemap default.project.json --output sourcemap.json`
-2. `stylua --check src scripts`
-3. `selene src`
-4. `luau-lsp analyze` (with `--sourcemap` / `--defs` when present)
-5. `lune run scripts/test`
-
-### Documentation Index
-
-- [docs/01-QUICKSTART.md](./docs/01-QUICKSTART.md) — 5-minute setup for Antigravity, Cursor, and Claude Code
-- [docs/02-TOOLCHAIN-AND-LINUX.md](./docs/02-TOOLCHAIN-AND-LINUX.md) — Installing Rokit, Rojo, Lune, `luau-lsp`, and Roblox Studio on Linux via Vinegar
-- [docs/03-MCP-SETUP.md](./docs/03-MCP-SETUP.md) — Official & community Roblox Studio MCP server configuration
-- [docs/04-RECOMMENDED-REPOS.md](./docs/04-RECOMMENDED-REPOS.md) — Curated open-source Roblox skills, MCPs, and libraries
-- [docs/05-PROMPT-PLAYBOOK.md](./docs/05-PROMPT-PLAYBOOK.md) — Copy-paste prompts for vertical-slice game development
+MIT — see [LICENSE](./LICENSE).
